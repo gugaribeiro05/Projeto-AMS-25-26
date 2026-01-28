@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="AgriRetail Architecture" id="id-agriretail_final_lvl5" version="5.0.0">
+  <folder name="Strategy" id="id-5a94d7f4df4d4ffcbe9add653ab67b78" type="strategy"/>
+  <folder name="Business" id="folder-business" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Produtor" id="actor-produtor"/>
+    <element xsi:type="archimate:BusinessActor" name="Retalhista" id="actor-retalhista"/>
+    <element xsi:type="archimate:BusinessActor" name="Ministério da Agricultura" id="actor-minagri"/>
+    <element xsi:type="archimate:BusinessActor" name="Aliança AgriRetail" id="actor-alianca"/>
+    <element xsi:type="archimate:BusinessActor" name="Equipa de Resgate" id="actor-resgate"/>
+    <element xsi:type="archimate:BusinessRole" name="Membro da Aliança" id="role-parceiro"/>
+    <element xsi:type="archimate:BusinessService" name="Serviço de Registo de Oferta" id="bs-reg-oferta"/>
+    <element xsi:type="archimate:BusinessService" name="Serviço de Registo de Procura" id="bs-reg-procura"/>
+    <element xsi:type="archimate:BusinessService" name="Serviço de Regulação e Certificação" id="bs-reg-minagri"/>
+    <element xsi:type="archimate:BusinessProcess" name="Processo de Recolha" id="proc-recolha"/>
+    <element xsi:type="archimate:BusinessProcess" name="Processo de Entrega" id="proc-entrega"/>
+    <element xsi:type="archimate:BusinessProcess" name="Planeamento Diário (20:00)" id="proc-plan"/>
+    <element xsi:type="archimate:BusinessObject" name="Declaração de Produção" id="bo-producao"/>
+    <element xsi:type="archimate:BusinessObject" name="Pedido de Encomenda" id="bo-encomenda"/>
+    <element xsi:type="archimate:BusinessObject" name="Certificado" id="bo-certificado"/>
+    <element xsi:type="archimate:BusinessObject" name="Previsão de Mercado" id="bo-previsao"/>
+    <element xsi:type="archimate:BusinessObject" name="Plano de Distribuição" id="bo-plano"/>
+  </folder>
+  <folder name="Application" id="folder-app" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="AgriCore" id="app-agricore"/>
+    <element xsi:type="archimate:ApplicationComponent" name="TruckMng" id="app-truckmng"/>
+    <element xsi:type="archimate:ApplicationComponent" name="GesStore" id="app-gesstore"/>
+    <element xsi:type="archimate:ApplicationComponent" name="GesPark" id="app-gespark"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Planner" id="ext-planner"/>
+    <element xsi:type="archimate:ApplicationService" name="Serviço de Otimização" id="as-otimizacao"/>
+    <element xsi:type="archimate:ApplicationService" name="Serviço de Monitorização e Controlo" id="as-telemetria"/>
+    <element xsi:type="archimate:ApplicationService" name="Google Maps" id="as-gmaps"/>
+    <element xsi:type="archimate:ApplicationService" name="Navegação Galileu" id="as-galileu"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="folder-phys" type="technology">
+    <element xsi:type="archimate:Node" name="Unidade de Transporte" id="node-ut"/>
+    <element xsi:type="archimate:Facility" name="Armazém" id="fac-armazem"/>
+    <element xsi:type="archimate:Facility" name="Parque" id="fac-parque"/>
+    <element xsi:type="archimate:Facility" name="Local Produção" id="fac-producao"/>
+  </folder>
+  <folder name="Motivation" id="id-e3d1082f0920443d9561cc49338ddc39" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-eafec6f72ffe4aabac79fe129f67f809" type="implementation_migration"/>
+  <folder name="Other" id="id-9771a3e412584634a3e449e9fcfddc0f" type="other"/>
+  <folder name="Relations" id="folder-relations" type="relations">
+    <element xsi:type="archimate:AggregationRelationship" id="r-new-1" source="actor-alianca" target="actor-produtor"/>
+    <element xsi:type="archimate:AggregationRelationship" id="r-new-2" source="actor-alianca" target="actor-retalhista"/>
+    <element xsi:type="archimate:AggregationRelationship" id="r-b1" source="role-parceiro" target="actor-produtor"/>
+    <element xsi:type="archimate:AggregationRelationship" id="r-b2" source="role-parceiro" target="actor-retalhista"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-b3" source="bs-reg-oferta" target="actor-produtor"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-b4" source="bs-reg-procura" target="actor-retalhista"/>
+    <element xsi:type="archimate:AssociationRelationship" id="r-b6" source="actor-minagri" target="bo-certificado"/>
+    <element xsi:type="archimate:RealizationRelationship" id="r-new-3" source="actor-minagri" target="bs-reg-minagri"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-new-4" source="bs-reg-minagri" target="app-agricore"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-b8" source="proc-recolha" target="bo-producao"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-b9" source="proc-entrega" target="bo-encomenda"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-b10" source="proc-plan" target="bo-previsao"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-b11" source="proc-plan" target="bo-plano"/>
+    <element xsi:type="archimate:RealizationRelationship" id="r-a1" source="app-agricore" target="bs-reg-oferta"/>
+    <element xsi:type="archimate:RealizationRelationship" id="r-a2" source="app-agricore" target="bs-reg-procura"/>
+    <element xsi:type="archimate:RealizationRelationship" id="r-a4" source="ext-planner" target="as-otimizacao"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-a5" source="as-otimizacao" target="app-agricore"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-planner-plano" source="ext-planner" target="bo-plano"/>
+    <element xsi:type="archimate:AccessRelationship" id="r-planner-prev" source="ext-planner" target="bo-previsao"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-a14" source="app-truckmng" target="as-telemetria"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-a15" source="as-telemetria" target="app-agricore"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="r-p1" source="node-ut" target="app-truckmng"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="r-exc1" source="app-truckmng" target="actor-resgate"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-gmaps" source="as-gmaps" target="app-truckmng"/>
+    <element xsi:type="archimate:TriggeringRelationship" id="r-galileu" source="as-galileu" target="app-truckmng"/>
+    <element xsi:type="archimate:FlowRelationship" id="f-agri-store" source="app-agricore" target="app-gesstore"/>
+    <element xsi:type="archimate:ServingRelationship" id="s-store-agri" source="app-gesstore" target="app-agricore"/>
+    <element xsi:type="archimate:FlowRelationship" id="f-store-fac" source="app-gesstore" target="fac-armazem"/>
+    <element xsi:type="archimate:FlowRelationship" id="f-agri-park" source="app-agricore" target="app-gespark"/>
+    <element xsi:type="archimate:ServingRelationship" id="s-park-agri" source="app-gespark" target="app-agricore"/>
+    <element xsi:type="archimate:FlowRelationship" id="f-park-fac" source="app-gespark" target="fac-parque"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-p6" source="node-ut" target="proc-recolha"/>
+    <element xsi:type="archimate:ServingRelationship" id="r-p7" source="node-ut" target="proc-entrega"/>
+    <element xsi:type="archimate:FlowRelationship" id="r-p8" source="fac-producao" target="node-ut"/>
+    <element xsi:type="archimate:AssociationRelationship" id="assoc-cert-prod" source="bo-certificado" target="actor-produtor"/>
+  </folder>
+  <folder name="Views" id="folder-views" type="diagrams">
+    <element xsi:type="archimate:ArchimateDiagramModel" name="AgriRetail Architecture" id="view-final-lvl5">
+      <child xsi:type="archimate:DiagramObject" id="o-minagri" archimateElement="actor-minagri">
+        <bounds x="1285" y="53" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-min-reg" source="o-minagri" target="o-bs-reg" archimateRelationship="r-new-3"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-min-cert" source="o-minagri" target="o-cert" archimateRelationship="r-b6"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-bs-reg" targetConnections="c-min-reg" archimateElement="bs-reg-minagri">
+        <bounds x="1350" y="140" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-reg-app" source="o-bs-reg" target="o-agricore" archimateRelationship="r-new-4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-alianca" archimateElement="actor-alianca">
+        <bounds x="1656" y="60" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-ali-prod" source="o-alianca" target="o-produtor" archimateRelationship="r-new-1"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-ali-ret" source="o-alianca" target="o-retalhista" archimateRelationship="r-new-2"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-produtor" targetConnections="id-b3c011ac7ecf4647a8a467adf9e39f6e c-bs-oferta c-ali-prod c-cert-prod" archimateElement="actor-produtor">
+        <bounds x="1550" y="166" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-retalhista" targetConnections="c-bs-procura c-ali-ret id-3d0854e0199d4c45a4ebbfeb546bc572" archimateElement="actor-retalhista">
+        <bounds x="1750" y="220" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-bs-oferta" targetConnections="c-agri-oferta" archimateElement="bs-reg-oferta">
+        <bounds x="1450" y="280" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-bs-oferta" source="o-bs-oferta" target="o-produtor" archimateRelationship="r-b3"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-bs-procura" targetConnections="c-agri-procura" archimateElement="bs-reg-procura">
+        <bounds x="1836" y="450" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-bs-procura" source="o-bs-procura" target="o-retalhista" archimateRelationship="r-b4"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-agricore" targetConnections="c-reg-app c-park-agri c-opt-agri c-tel-agri c-store-agri" archimateElement="app-agricore">
+        <bounds x="1404" y="491" width="140" height="60"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-agri-oferta" source="o-agricore" target="o-bs-oferta" archimateRelationship="r-a1"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-agri-procura" source="o-agricore" target="o-bs-procura" archimateRelationship="r-a2"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-agri-park" source="o-agricore" target="o-gespark" archimateRelationship="f-agri-park">
+          <bendpoint startX="62" startY="92" endX="-12" endY="-74"/>
+          <bendpoint startX="110" startY="92" endX="12" endY="-74"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="c-agri-store" source="o-agricore" target="o-gesstore" archimateRelationship="f-agri-store">
+          <bendpoint startX="266" startY="20" endX="-20" endY="-136"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-planner" archimateElement="ext-planner">
+        <bounds x="1176" y="550" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-plan-opt" source="o-planner" target="o-as-opt" archimateRelationship="r-a4"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-34dd94537b514bf19563605fc17d728e" source="o-planner" target="id-e0eec8dd29964a62aebcb95d6b47f08d" archimateRelationship="r-planner-prev"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-d237e5b7294042aeb38ff118d8c7dc24" source="o-planner" target="id-878a5c9947e143fc814c2423c1bdeefa" archimateRelationship="r-planner-plano"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-as-opt" targetConnections="c-plan-opt" archimateElement="as-otimizacao">
+        <bounds x="1100" y="396" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-opt-agri" source="o-as-opt" target="o-agricore" archimateRelationship="r-a5">
+          <bendpoint startX="244" startY="-14" endX="-69" endY="-112"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-truckmng" targetConnections="c-ut-truck c-galileu c-gmaps" archimateElement="app-truckmng">
+        <bounds x="1300" y="850" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-truck-tel" source="o-truckmng" target="o-as-tel" archimateRelationship="r-a14"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-truck-res" source="o-truckmng" target="o-resgate" archimateRelationship="r-exc1">
+          <bendpoint startX="536" startY="24" endX="-32" endY="324"/>
+        </sourceConnection>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-as-tel" targetConnections="c-truck-tel" archimateElement="as-telemetria">
+        <bounds x="1384" y="720" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-tel-agri" source="o-as-tel" target="o-agricore" archimateRelationship="r-a15"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-gmaps" archimateElement="as-gmaps">
+        <bounds x="1100" y="850" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-gmaps" source="o-gmaps" target="o-truckmng" archimateRelationship="r-gmaps"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-galileu" archimateElement="as-galileu">
+        <bounds x="1231" y="756" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-galileu" source="o-galileu" target="o-truckmng" archimateRelationship="r-galileu"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-gespark" targetConnections="c-agri-park" archimateElement="app-gespark">
+        <bounds x="1488" y="660" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-park-agri" source="o-gespark" target="o-agricore" archimateRelationship="s-park-agri"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-park-fac" source="o-gespark" target="o-fac-parque" archimateRelationship="f-park-fac"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-gesstore" targetConnections="c-agri-store" archimateElement="app-gesstore">
+        <bounds x="1700" y="650" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-store-agri" source="o-gesstore" target="o-agricore" archimateRelationship="s-store-agri">
+          <bendpoint startX="28" startY="-160" endX="314" endY="-4"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="c-store-fac" source="o-gesstore" target="o-fac-armazem" archimateRelationship="f-store-fac"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-ut" targetConnections="c-fac-ut" archimateElement="node-ut">
+        <bounds x="1000" y="1000" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-ut-truck" source="o-ut" target="o-truckmng" archimateRelationship="r-p1">
+          <bendpoint startX="260" startY="6" endX="-40" endY="156"/>
+        </sourceConnection>
+        <sourceConnection xsi:type="archimate:Connection" id="c-ut-rec" source="o-ut" target="o-proc-rec" archimateRelationship="r-p6"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-ut-ent" source="o-ut" target="o-proc-ent" archimateRelationship="r-p7"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-resgate" targetConnections="c-truck-res" archimateElement="actor-resgate">
+        <bounds x="1869" y="550" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-fac-parque" targetConnections="c-park-fac" archimateElement="fac-parque">
+        <bounds x="1550" y="1000" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-fac-armazem" targetConnections="c-store-fac" archimateElement="fac-armazem">
+        <bounds x="1700" y="1000" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-fac-prod" archimateElement="fac-producao">
+        <bounds x="850" y="1000" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-fac-ut" source="o-fac-prod" target="o-ut" archimateRelationship="r-p8"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-cert" targetConnections="c-min-cert" archimateElement="bo-certificado">
+        <bounds x="1532" y="68" width="100" height="40"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-cert-prod" source="o-cert" target="o-produtor" archimateRelationship="assoc-cert-prod"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-proc-rec" targetConnections="c-ut-rec" archimateElement="proc-recolha">
+        <bounds x="881" y="220" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-proc-prod" source="o-proc-rec" target="o-bo-prod" archimateRelationship="r-b8"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-proc-ent" targetConnections="c-ut-ent" archimateElement="proc-entrega">
+        <bounds x="930" y="100" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="c-proc-enc" source="o-proc-ent" target="o-bo-enc" archimateRelationship="r-b9"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-bo-prod" targetConnections="c-proc-prod" archimateElement="bo-producao">
+        <bounds x="696" y="220" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="o-bo-enc" targetConnections="c-proc-enc" archimateElement="bo-encomenda">
+        <bounds x="800" y="100" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-6087a634807c404d8f0c42c9fb8623c3" archimateElement="proc-plan">
+        <bounds x="1092" y="312" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-81eb31981b00487fb78dfabb76e98bae" source="id-6087a634807c404d8f0c42c9fb8623c3" target="id-878a5c9947e143fc814c2423c1bdeefa" archimateRelationship="r-b11"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-47402c24079948b4b680354570056846" source="id-6087a634807c404d8f0c42c9fb8623c3" target="id-e0eec8dd29964a62aebcb95d6b47f08d" archimateRelationship="r-b10"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-e0eec8dd29964a62aebcb95d6b47f08d" targetConnections="id-34dd94537b514bf19563605fc17d728e id-47402c24079948b4b680354570056846" archimateElement="bo-previsao">
+        <bounds x="1176" y="194" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-878a5c9947e143fc814c2423c1bdeefa" targetConnections="id-81eb31981b00487fb78dfabb76e98bae id-d237e5b7294042aeb38ff118d8c7dc24" archimateElement="bo-plano">
+        <bounds x="1272" y="300" width="120" height="55"/>
+      </child>
+      <child xsi:type="archimate:DiagramObject" id="id-5d5842e021004082a99694070b1832fe" archimateElement="role-parceiro">
+        <bounds x="1656" y="334" width="120" height="55"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-b3c011ac7ecf4647a8a467adf9e39f6e" source="id-5d5842e021004082a99694070b1832fe" target="o-produtor" archimateRelationship="r-b1"/>
+        <sourceConnection xsi:type="archimate:Connection" id="id-3d0854e0199d4c45a4ebbfeb546bc572" source="id-5d5842e021004082a99694070b1832fe" target="o-retalhista" archimateRelationship="r-b2"/>
+      </child>
+    </element>
+  </folder>
+</archimate:model>
